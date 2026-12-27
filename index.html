@@ -676,10 +676,21 @@
     font-size: 13px;
     color: var(--ink);
   }
+  .partner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
   .partner-btn {
     width: 100%;
     min-height: 48px;
+    padding: 0 8px;
     text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  @media (max-width: 340px) {
+    .partner-actions { grid-template-columns: 1fr; }
   }
   .missing-item {
     display: flex;
@@ -923,51 +934,53 @@
   };
 
   /* ============================================================
-     ② 고단가 청소업체 연결 CTA 설정 (2026-12-27 활성화)
-     - 지금은 미소(https://miso.kr) 공식 청소 서비스 페이지로 바로 연결해요.
-       아직 제휴·추천 수수료가 없는 일반 외부 링크라서 배지를 '외부 견적 서비스'로 표시하고,
+     ② 고단가 청소업체 연결 CTA 설정 (2026-12-27 미소·숨고 2개 버튼 업데이트)
+     - 미소(https://miso.kr)와 숨고(https://soomgo.com) 공식 청소 서비스 페이지로 나란히 연결해요.
+       두 곳 모두 아직 제휴·추천 수수료가 없는 일반 외부 링크라서 배지를 '외부 견적 서비스'로 표시하고,
        버튼에도 sponsored 표시를 붙이지 않아요.
-     - ★ 나중에 숨고·미소 등 제휴/추천 링크가 생기면: 아래 url(=기본 링크)과 perStain 의 url 을
+     - ★ 나중에 숨고·미소 등 제휴/추천 링크가 생기면: 아래 url(=기본 링크)과 perStain 의 url·soomgoUrl 을
        바꾸고 partnerAd: true 로 바꾸면 배지가 '제휴 파트너'로, 링크에 rel="sponsored"가 붙어요.
-     - PLACEHOLDER_PARTNER_LINK 나 url 이 비면 '링크 준비 중' 안내만 표시.
+     - PLACEHOLDER_PARTNER_LINK 나 url·soomgoUrl 이 비면 '링크 준비 중' 안내만 표시.
      ============================================================ */
   const PLACEHOLDER_PARTNER_LINK = 'https://example.com/PARTNER_PLACEHOLDER';
   const PARTNER_CONFIG = {
     url: 'https://miso.kr/thread/service/furnitureclean',
+    soomgoUrl: 'https://soomgo.com/hire/%EC%86%8C%ED%8C%8C-%EC%B2%AD%EC%86%8C',
     partnerAd: false, // 실제 제휴/추천 링크로 교체하면 true 로 변경
     title: '그래도 안 지워진다면? 전문가에게 맡기기',
-    label: '미소에서 가구청소 요금 보기',
-    desc: '소파·매트리스·카펫은 홈클리닝 전문가가 1회 방문으로 해결해요. 미소 공식 페이지에서 요금을 확인하고 예약할 수 있어요.',
+    label: '미소 요금 보기',
+    soomgoLabel: '숨고 견적 비교',
+    desc: '소파·매트리스·카펫은 홈클리닝 전문가가 1회 방문으로 해결해요. 미소에서 요금을 확인하거나 숨고에서 여러 고수의 견적을 비교해 보세요.',
     perStain: {
       'sofa-coffee': {
         url: 'https://miso.kr/thread/service/furnitureclean',
-        label: '미소에서 소파 청소 요금 보기',
-        desc: '패브릭·가죽 소파는 홈클리닝 전문가가 1회 방문으로 해결해요. 미소 공식 페이지에서 소재·크기별 요금을 확인할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%EC%86%8C%ED%8C%8C-%EC%B2%AD%EC%86%8C',
+        desc: '패브릭·가죽 소파는 홈클리닝 전문가가 1회 방문으로 해결해요. 미소에서 소재·크기별 요금을 확인하거나, 숨고에서 여러 고수의 견적을 비교해 보세요.'
       },
       'sofa-pee': {
         url: 'https://miso.kr/thread/service/furnitureclean',
-        label: '미소에서 매트리스·소파 청소 요금 보기',
-        desc: '배어든 소변·구토 냄새는 매트리스·소파 속까지 씻어야 해요. 미소 공식 페이지에서 건식·습식 요금을 확인할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%EC%B9%A8%EB%8C%80-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4-%EC%B2%AD%EC%86%8C',
+        desc: '배어든 소변·구토 냄새는 매트리스·소파 속까지 씻어야 해요. 미소에서 건식·습식 요금을 확인하거나, 숨고에서 여러 고수의 견적을 비교해 보세요.'
       },
       'carpet-oil': {
         url: 'https://miso.kr/thread/service/furnitureclean',
-        label: '미소에서 카페트·러그 청소 요금 보기',
-        desc: '오래된 기름 얼룩은 카페트·러그 전문 세척이 빠르게 해결해요. 미소 공식 페이지에서 길이별 요금을 확인할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%EC%B9%B4%ED%8E%98%ED%8A%B8-%EC%B2%AD%EC%86%8C',
+        desc: '오래된 기름 얼룩은 카페트·러그 전문 세척이 빠르게 해결해요. 미소에서 길이별 요금을 확인하거나, 숨고에서 여러 고수의 견적을 비교해 보세요.'
       },
       'leather-stain': {
         url: 'https://miso.kr/thread/service/furnitureclean',
-        label: '미소에서 가죽 소파 청소 요금 보기',
-        desc: '가죽 소파는 전용 세정과 보습·코팅까지 받아야 오래가요. 미소 공식 페이지에서 가죽 소파 요금을 확인할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%EC%86%8C%ED%8C%8C-%EC%B2%AD%EC%86%8C',
+        desc: '가죽 소파는 전용 세정과 보습·코팅까지 받아야 오래가요. 미소에서 가죽 소파 요금을 확인하거나, 숨고에서 여러 고수의 견적을 비교해 보세요.'
       },
       'hood-grease': {
         url: 'https://miso.kr/thread/service/appclean',
-        label: '미소에서 주방후드 분해청소 요금 보기',
-        desc: '끈적한 후드 기름때는 필터·팬을 분리해 고압세척하는 게 확실해요. 미소 가전청소에서 주방후드 요금을 확인할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%ED%9B%84%EB%93%9C-%EC%B2%AD%EC%86%8C',
+        desc: '끈적한 후드 기름때는 필터·팬을 분리해 고압세척하는 게 확실해요. 미소 가전청소에서 주방후드 요금을 확인하거나, 숨고에서 후드 청소 견적을 비교해 보세요.'
       },
       'bath-mold': {
         url: 'https://miso.kr/thread/service/mildewcleaning-rfq',
-        label: '미소에서 곰팡이 제거 무료 견적 받기',
-        desc: '실리콘 속까지 파고든 곰팡이는 전문 제거가 안전해요. 미소에서 필요한 일을 한 번 남기면 여러 전문가의 견적을 받아 비교할 수 있어요.'
+        soomgoUrl: 'https://soomgo.com/hire/%EA%B3%B0%ED%8C%A1%EC%9D%B4-%EC%A0%9C%EA%B1%B0',
+        desc: '실리콘 속까지 파고든 곰팡이는 전문 제거가 안전해요. 미소에서 무료 견적을 받거나, 숨고에서 여러 고수의 견적을 비교해 보세요.'
       }
     }
   };
@@ -1357,7 +1370,9 @@
     const ps = (PARTNER_CONFIG.perStain && PARTNER_CONFIG.perStain[s.id]) || {};
     return {
       url: ps.url || PARTNER_CONFIG.url,
+      soomgoUrl: ps.soomgoUrl || PARTNER_CONFIG.soomgoUrl,
       label: ps.label || PARTNER_CONFIG.label,
+      soomgoLabel: ps.soomgoLabel || PARTNER_CONFIG.soomgoLabel,
       desc: ps.desc || PARTNER_CONFIG.desc
     };
   }
@@ -1366,12 +1381,16 @@
     if (!s.partner) return '';
     const cfg = partnerForStain(s);
     const ph = isPlaceholderLink(cfg.url);
-    const badge = ph ? '링크 준비 중' : (PARTNER_CONFIG.partnerAd ? '제휴 파트너' : '외부 견적 서비스');
+    const phSoomgo = !cfg.soomgoUrl || isPlaceholderLink(cfg.soomgoUrl);
+    const badge = (ph && phSoomgo) ? '링크 준비 중' : (PARTNER_CONFIG.partnerAd ? '제휴 파트너' : '외부 견적 서비스');
     const rel = PARTNER_CONFIG.partnerAd ? 'sponsored noopener' : 'noopener';
-    const cta = ph
+    const misoBtn = ph
       ? `<button type="button" class="btn-primary partner-btn" data-ph-partner="1">${esc(cfg.label)}</button>`
       : `<a class="btn-primary partner-btn" href="${esc(cfg.url)}" target="_blank" rel="${rel}">${esc(cfg.label)} <span aria-hidden="true">↗</span></a>`;
-    const note = ph ? '' : '<p class="disclosure">미소(miso.kr) 공식 서비스 페이지로 이동해요 · 현재 제휴 수수료는 받지 않아요.</p>';
+    const soomgoBtn = phSoomgo
+      ? `<button type="button" class="btn-primary partner-btn" data-ph-partner="1">${esc(cfg.soomgoLabel)}</button>`
+      : `<a class="btn-primary partner-btn" href="${esc(cfg.soomgoUrl)}" target="_blank" rel="${rel}">${esc(cfg.soomgoLabel)} <span aria-hidden="true">↗</span></a>`;
+    const note = (ph && phSoomgo) ? '' : '<p class="disclosure">미소(miso.kr)·숨고(soomgo.com) 공식 페이지로 이동해요 · 현재 제휴 수수료는 받지 않아요.</p>';
     return `
       <div class="partner-card">
         <div class="monetize-head">
@@ -1379,7 +1398,10 @@
           <span class="slot-badge">${badge}</span>
         </div>
         <p class="partner-desc">${esc(cfg.desc)}</p>
-        ${cta}
+        <div class="partner-actions">
+          ${misoBtn}
+          ${soomgoBtn}
+        </div>
         ${note}
       </div>`;
   }
