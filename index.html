@@ -861,7 +861,7 @@
 
   <footer class="app-footer">
     <p class="disclosure">이 포스팅/앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p class="footer-meta">집안 얼룩·세제 처방전 v2 · 무료 웹앱 · 얼룩 22종 / 세제 9종</p>
+    <p class="footer-meta">집안 얼룩·세제 처방전 v2 · 무료 웹앱 · 얼룩 22종 / 세제 9종 · 얼룩별 전용 추천템 12종</p>
   </footer>
 </div>
 
@@ -901,7 +901,19 @@
     scraper: 'https://link.coupang.com/a/jOOLjNy3Ai',
     brush: 'https://link.coupang.com/a/jOONs26el2',
     squeegee: 'https://link.coupang.com/a/jOOPwMFU3o',
-    gloves: 'https://link.coupang.com/a/jOORu4nNiC'
+    gloves: 'https://link.coupang.com/a/jOORu4nNiC',
+    baby_mat_cleaner: 'https://link.coupang.com/a/jOZC2qhJGS',
+    fabric_stain_spray: 'https://link.coupang.com/a/jOZKu6rKQS',
+    leather_cleaner: 'https://link.coupang.com/a/jOZSyr2FcO',
+    induction_cleaner: 'https://link.coupang.com/a/jOZUYTFF5E',
+    degreaser: 'https://link.coupang.com/a/jOZYbpAiui',
+    sts_polish: 'https://link.coupang.com/a/jOZ25mEzGS',
+    scale_remover: 'https://link.coupang.com/a/jOZ5yLUqvk',
+    washer_cleaner: 'https://link.coupang.com/a/jOZ8H753ym',
+    aircon_cleaner: 'https://link.coupang.com/a/jO0d6wSF1U',
+    carpet_cleaner: 'https://link.coupang.com/a/jO0ynaqlCS',
+    collar_cleaner: 'https://link.coupang.com/a/jO0joMg0Rw',
+    baby_stain_cleaner: 'https://link.coupang.com/a/jO0l5RR3aS'
   };
 
   /* ============================================================
@@ -917,7 +929,7 @@
     desc: '소파·매트리스·카펫·욕실 곰팡이는 홈클리닝 전문 업체가 1회 방문으로 해결해요. 무료 견적을 먼저 받아 비교해 보세요.'
   };
 
-  // 얼룩별 추천템 카드에 쓰는 상품 카탈로그 (세제 9종 + 도구 6종)
+  // 얼룩별 추천템 카드에 쓰는 상품 카탈로그 (세제 9종 + 도구 6종 + 전용 추천템 12종)
   const PRODUCTS = {
     baking: { name: '엄마의선택 베이킹소다 2kg', desc: '약알칼리 · 연마·탈취' },
     percarb: { name: '탐사 과탄산소다 5kg', desc: '산소계 표백 · 찌든 때' },
@@ -933,7 +945,19 @@
     scraper: { name: '리빙홈디테일 인덕션 스크래퍼 세트', desc: '세라믹 상판 탄 자국' },
     brush: { name: '코멧 3 in 1 틈새 청소솔', desc: '창틀·후드·패킹 틈새' },
     squeegee: { name: '모나코올리브 유리창 물기제거 스퀴지', desc: '샤워부스·거울 마무리' },
-    gloves: { name: '코멧 키친 고무장갑 5세트', desc: '락스·과탄산 사용 시 필수' }
+    gloves: { name: '코멧 키친 고무장갑 5세트', desc: '락스·과탄산 사용 시 필수' },
+    baby_mat_cleaner: { name: '바바디토 깨끗한 토이 앤 매트 클리너 400ml', desc: '유아 매트·장난감 전용 클리너' },
+    fabric_stain_spray: { name: '버블싹 폼 클리너 500ml', desc: '패브릭·카펫 얼룩 폼 클리너' },
+    leather_cleaner: { name: '가죽클리너 폼타입 200ml', desc: '가죽 소파·가방 전용 폼 세정제' },
+    induction_cleaner: { name: '세라마브라이트 인덕션 쿡탑 클리너 511g', desc: '인덕션·세라믹 상판 전용 크림' },
+    degreaser: { name: '홈스타 핑크파워 주방 기름 찌든때 클리너 750ml', desc: '후드망·주방 기름때 강력 스프레이' },
+    sts_polish: { name: '바겐슈타이거 스테인레스 멀티 클리너 100g', desc: '스테인리스 연마·광택 클리너' },
+    scale_remover: { name: 'DASH 워터팝 물때 클리너 750ml', desc: '욕실 유리·수전 물때·유막 제거' },
+    washer_cleaner: { name: '탐사 세탁조 크리너 150g×4', desc: '세탁조 전용 · EM효소+과탄산' },
+    aircon_cleaner: { name: '에코빌레 셀프 에어컨 세척제 500ml', desc: '에어컨 필터·냉각핀 전용 세정제' },
+    carpet_cleaner: { name: '아스토니쉬 카펫 & 러그클리너 750ml', desc: '러그·카펫 기름 얼룩 전용 클리너' },
+    collar_cleaner: { name: '비트 바르는 찌든 때 전용 부분세척제 220ml×3', desc: '셔츠 목·겨드랑이 찌든 때 바르는 세정제' },
+    baby_stain_cleaner: { name: '프로코 9종효소 유아 얼룩제거제 500ml', desc: '아기 옷 응가·이유식 얼룩 효소 제거제' }
   };
 
   const DETERGENTS = [
@@ -953,14 +977,14 @@
   const STAINS = [
     {
       id: 'mat-crayon', cat: '거실·아이', title: '아기 매트 크레파스·색연필',
-      surface: 'PVC/PE 폴더매트', need: ['baking', 'dish'], minutes: 3, tools: ['microfiber'],
+      surface: 'PVC/PE 폴더매트', need: ['baking', 'dish'], minutes: 3, tools: ['microfiber'], extra: ['baby_mat_cleaner'],
       never: '매직블럭·아세톤으로 세게 문지르면 코팅이 벗겨져 얼룩이 더 잘 배어요!',
       steps: ['물티슈로 표면 가루를 먼저 털어내세요.', '베이킹소다 + 주방세제를 1:1로 갠 페이스트를 얹으세요.', '부드러운 스펀지나 극세사 천으로 원 그리듯 살살 문질러요.', '젖은 행주로 잔여물 없이 2번 닦아 마무리하세요.'],
       buyTip: '안 지워지면 소독용 알코올을 면봉에만 소량 묻혀 톡톡 두드리세요(매트 구석 먼저 테스트).'
     },
     {
       id: 'sofa-coffee', cat: '거실·아이', title: '패브릭 소파 커피·주스',
-      surface: '패브릭/아쿠아텍스', need: ['dish', 'baking'], minutes: 5, tools: ['microfiber'], partner: true,
+      surface: '패브릭/아쿠아텍스', need: ['dish', 'baking'], minutes: 5, tools: ['microfiber'], extra: ['fabric_stain_spray'], partner: true,
       never: '뜨거운 물·비벼 닦기 금지! 커피 색소가 섬유 속으로 번지고 고착돼요.',
       steps: ['마른 키친타월로 절대 문지르지 말고 꾹꾹 눌러 액체만 빨아내세요.', '미지근한 물 200ml에 주방세제 3방울을 타 거품을 얹으세요.', '바깥쪽에서 안쪽으로 톡톡 두드려 옮겨 닦아요.', '냄새가 남으면 마른 뒤 베이킹소다를 뿌리고 10분 후 청소기로 흡입!'],
       buyTip: '발수 코팅 소파라면 주방세제 대신 중성세제를 소량만 쓰세요.'
@@ -974,42 +998,42 @@
     },
     {
       id: 'sofa-pee', cat: '거실·아이', title: '매트리스·소파 소변/구토 냄새',
-      surface: '패브릭/침구', need: ['baking', 'vinegar'], minutes: 15, partner: true,
+      surface: '패브릭/침구', need: ['baking', 'vinegar'], minutes: 15, extra: ['fabric_stain_spray'], partner: true,
       never: '향수·탈취제로 덮으면 암모니아 냄새와 섞여 더 역해져요.',
       steps: ['건더기 제거 후 마른 수건으로 최대한 수분을 눌러 빼세요.', '물 1컵 + 식초 2큰술을 가볍게 분무해 5분 두세요.', '수건을 덮어 다시 꾹꾹 눌러 물기를 흡수합니다.', '베이킹소다를 넉넉히 뿌려 완전히 마른 뒤 청소기로 빨아들이세요.'],
       buyTip: '구토 직후엔 락스 금지! 먼저 찬물과 중성세제로 닦아내세요.'
     },
     {
       id: 'carpet-oil', cat: '거실·아이', title: '러그·카펫 음식 기름 얼룩',
-      surface: '단모/장모 러그', need: ['baking', 'dish'], minutes: 10, tools: ['microfiber'], partner: true,
+      surface: '단모/장모 러그', need: ['baking', 'dish'], minutes: 10, tools: ['microfiber'], extra: ['carpet_cleaner'], partner: true,
       never: '물부터 뿌리면 기름이 섬유 깊숙이 밀려 들어가요.',
       steps: ['베이킹소다를 얼룩 위에 두껍게 덮고 10분간 기름을 흡착시키세요.', '청소기나 빗으로 가루를 털어내세요.', '주방세제 푼 미지근한 물로 바깥→안쪽으로 두드리듯 닦아내요.', '깨끗한 물 적신 수건으로 세제를 빼고 바짝 말립니다.'],
       buyTip: '오래된 기름 얼룩엔 과탄산소다 대신 주방세제+온수 반복이 안전해요.'
     },
     {
       id: 'burnt-pot', cat: '주방', title: '새까맣게 탄 스테인리스 냄비',
-      surface: '스테인리스(코팅 냄비 제외)', need: ['baking', 'citric'], minutes: 15,
+      surface: '스테인리스(코팅 냄비 제외)', need: ['baking', 'citric'], minutes: 15, extra: ['sts_polish'],
       never: '철수세미로 박박 긁으면 기스가 생겨 다음부터 더 쉽게 타요!',
       steps: ['탄 부분이 잠기게 물을 붓고 베이킹소다 2큰술을 풀어 10분 끓이세요.', '불을 끄고 식힌 뒤 실리콘 주걱이나 부드러운 수세미로 밀어내요.', '남은 무지개빛·하얀 자국은 헹군 뒤 구연산 1큰술 물로 다시 한 번 가볍게 닦으세요.'],
       buyTip: '베이킹소다와 구연산은 절대 같은 물에 동시에 넣지 말고 헹군 뒤 차례로 쓰세요.'
     },
     {
       id: 'induction-burn', cat: '주방', title: '인덕션 상판 탄 자국',
-      surface: '세라믹 유리', need: ['baking', 'dish'], minutes: 5, tools: ['scraper', 'microfiber'],
+      surface: '세라믹 유리', need: ['baking', 'dish'], minutes: 5, tools: ['scraper', 'microfiber'], extra: ['induction_cleaner'],
       never: '뜨거운 상태에서 찬물·세제를 뿌리면 상판 유리 열충격 위험!',
       steps: ['상판이 완전히 식은 뒤 베이킹소다 + 주방세제를 되직하게 바르세요.', '랩을 덮어 5분 불립니다.', '젖은 키친타월로 부드럽게 닦아내고 전용 스크래퍼는 눕혀서 살살만 쓰세요.', '마른 극세사 천으로 물기 자국을 없애 마무리!'],
       buyTip: '전용 인덕션 클리너가 없어도 베이킹소다 페이스트면 90% 해결돼요.'
     },
     {
       id: 'sink-scale', cat: '주방', title: '싱크대·수전 하얀 물때',
-      surface: '스테인리스 수전·볼', need: ['citric'], minutes: 10, tools: ['microfiber'],
+      surface: '스테인리스 수전·볼', need: ['citric'], minutes: 10, tools: ['microfiber'], extra: ['scale_remover'],
       never: '락스를 수전에 오래 두면 부식·변색돼요.',
       steps: ['물 200ml에 구연산 1작은술을 녹여 분무하세요.', '수전엔 키친타월을 감싸고 뿌려 10분 불립니다.', '부드러운 수세미로 닦은 뒤 찬물로 충분히 헹궈요.', '마른 수건으로 물기를 완전히 닦아야 광택이 오래 가요.'],
       buyTip: '구연산이 없으면 식초로 대체 가능(식초는 1:1 물 희석).'
     },
     {
       id: 'hood-grease', cat: '주방', title: '레인지후드 망 끈적한 기름때',
-      surface: '알루미늄/스텐 망', need: ['percarb', 'dish'], minutes: 20, tools: ['brush', 'gloves'], partner: true,
+      surface: '알루미늄/스텐 망', need: ['percarb', 'dish'], minutes: 20, tools: ['brush', 'gloves'], extra: ['degreaser'], partner: true,
       never: '밀폐된 곳에서 뜨거운 과탄산소다 증기를 가까이서 들이마시지 마세요. 꼭 환기!',
       steps: ['후드 망이 잠기는 비닐·싱크대에 뜨거운 물(60도)을 받으세요.', '과탄산소다 2큰술 + 주방세제 1펌프를 풀고 15~20분 담가 둡니다.', '칫솔로 틈새 기름을 살살 쓸어내고 찬물로 헹궈 말리세요.'],
       buyTip: '알루미늄 재질은 과탄산에 오래 담그면 거뭇해질 수 있어 10분 이내로!'
@@ -1037,7 +1061,7 @@
     },
     {
       id: 'bath-glass', cat: '욕실', title: '샤워부스 유리 뿌연 물때',
-      surface: '강화유리·거울', need: ['citric', 'dish'], minutes: 10, tools: ['squeegee'],
+      surface: '강화유리·거울', need: ['citric', 'dish'], minutes: 10, tools: ['squeegee'], extra: ['scale_remover'],
       never: '강한 연마 수세미는 유리 표면에 미세 기스를 내요.',
       steps: ['물 200ml에 구연산 1큰술을 녹여 유리에 듬뿍 뿌리세요.', '키친타월을 붙여 10분 불린 뒤 부드러운 스펀지로 닦아냅니다.', '찬물로 헹군 뒤 스퀴지로 물기를 긁어 마무리하세요.'],
       buyTip: '기름(비누껍질)이 섞인 물때는 주방세제로 1차 닦은 뒤 구연산 쓰면 반짝여요.'
@@ -1051,35 +1075,35 @@
     },
     {
       id: 'towel-smell', cat: '욕실', title: '수건 쉰내·꿉꿉한 냄새',
-      surface: '면 수건', need: ['percarb'], minutes: 30,
+      surface: '면 수건', need: ['percarb'], minutes: 30, extra: ['washer_cleaner'],
       never: '섬유유연제를 많이 쓰면 수건 코팅이 쌓여 냄새가 더 심해져요!',
       steps: ['60도 온수에 과탄산소다 2~3큰술을 완전히 녹이세요.', '수건을 넣고 30분 불린 뒤 세탁기로 헹굼 추가해 돌리세요.', '마지막 헹굼에 식초 1큰술(과탄산 뺀 상태) 넣으면 뽀송해져요.'],
       buyTip: '과탄산소다와 식초는 세탁 통에 같이 넣지 말고, 헹굼 단계에만 따로 쓰세요.'
     },
     {
       id: 'shirt-collar', cat: '옷·기타', title: '흰 셔츠 목·겨드랑이 황변',
-      surface: '면·혼방 흰 옷', need: ['percarb', 'dish'], minutes: 20,
+      surface: '면·혼방 흰 옷', need: ['percarb', 'dish'], minutes: 20, extra: ['collar_cleaner'],
       never: '염소계 락스는 단백질(땀) 황변과 만나 오히려 누렇게 고착될 수 있어요!',
       steps: ['얼룩 부위에 주방세제 한 방울을 묻혀 피지를 먼저 분해하세요.', '따뜻한 물에 과탄산소다 1큰술을 녹여 20분 담가 둡니다.', '비비지 말고 손바닥으로 톡톡 눌러 헹군 뒤 평소대로 세탁하세요.'],
       buyTip: '실크·울 소재는 과탄산 금지! 중성세제만 사용하세요.'
     },
     {
       id: 'baby-poop', cat: '옷·기타', title: '아기 옷 응가·이유식 얼룩',
-      surface: '면 유아복', need: ['dish', 'percarb'], minutes: 20,
+      surface: '면 유아복', need: ['dish', 'percarb'], minutes: 20, extra: ['baby_stain_cleaner'],
       never: '뜨거운 물로 먼저 헹구면 이유식/단백질 얼룩이 섬유에 익어 버려요!',
       steps: ['즉시 찬물로 얼룩 뒤쪽에서 앞으로 씻어내세요.', '주방세제나 아기 세탁비누로 거품 내어 살살 비빈 뒤 헹굽니다.', '노란 자국이 남으면 따뜻한 물+과탄산소다에 20분 담근 뒤 2번 이상 헹궈요.'],
       buyTip: '헹군 뒤 직사광선(햇볕)에 널면 천연 표백 효과로 노란 자국이 싹 날아가요!'
     },
     {
       id: 'leather-stain', cat: '옷·기타', title: '가죽 소파·가방 생활 오염',
-      surface: '천연/인조가죽', need: ['neutral'], minutes: 3, tools: ['microfiber'], partner: true,
+      surface: '천연/인조가죽', need: ['neutral'], minutes: 3, tools: ['microfiber'], extra: ['leather_cleaner'], partner: true,
       never: '알코올·물티슈·매직블럭은 가죽 코팅과 색을 벗겨 버려요!',
       steps: ['마른 극세사 천으로 먼지를 먼저 닦아내세요.', '중성세제 1방울 탄 미지근한 물에 천을 적셔 꼭 짭니다.', '결을 따라 살살 닦고 즉시 마른 천으로 물기를 제거하세요.'],
       buyTip: '청소 후엔 가죽 전용 로션/크림으로 보습해 줘야 갈라짐이 안 생겨요.'
     },
     {
       id: 'washer-mold', cat: '욕실', title: '세탁조 곰팡이·검은 때',
-      surface: '세탁기 통·고무패킹', need: ['percarb'], tools: ['moldgel', 'brush'], minutes: 40,
+      surface: '세탁기 통·고무패킹', need: ['percarb'], tools: ['moldgel', 'brush'], minutes: 40, extra: ['washer_cleaner'],
       never: '과탄산소다와 락스(염소계)를 같은 물에 섞으면 유독 가스! 따로 쓰고 반드시 환기하세요.',
       steps: ['세탁조에 60도 온수를 가득 받고 과탄산소다 1컵(약 200g)을 넣으세요.', '표준 코스로 1회 돌린 뒤 헹굼을 추가해 검은 부유물을 빼냅니다.', '고무패킹 틈새는 물기를 닦고 젤형 락스를 키친타월에 묻혀 30분 따로 두세요(과탄산과 섞지 않기!).', '문을 활짝 열어 완전히 건조하고, 2~4주마다 반복하면 검은 때가 확 줄어요.'],
       buyTip: '세탁 후 문을 닫지 말고 환기하면 곰팡이가 덜 생겨요. 고무패킹이 깊게 검어지면 패킹 교체가 빠릅니다.'
@@ -1100,7 +1124,7 @@
     },
     {
       id: 'ac-filter', cat: '창·가전', title: '에어컨 필터 먼지·냄새',
-      surface: '벽걸이·스탠드 필터', need: ['dish', 'baking'], tools: ['brush'], minutes: 15,
+      surface: '벽걸이·스탠드 필터', need: ['dish', 'baking'], tools: ['brush'], minutes: 15, extra: ['aircon_cleaner'],
       never: '필터를 세제 물에 오래 담그거나 락스·강한 세제를 쓰지 마세요. 직사광선 건조도 금지!',
       steps: ['전원을 끄고 플러그를 뺀 뒤 필터를 꺼내 청소기로 먼지를 가볍게 빼냅니다.', '미지근한 물에 주방세제 2~3방울(또는 베이킹소다 1큰술)을 풀고 부드러운 솔로 씻어요.', '흐르는 물에 충분히 헹군 뒤 그늘에서 보풀이 안 나게 완전히 말립니다.', '냄새가 남으면 베이킹소다를 살짝 뿌렸다 털어내고, 완전히 마른 뒤 장착하세요.'],
       buyTip: '2주~1개월마다 1회 씻어 주면 전기료와 냄새가 같이 잡혀요. 내부에 곰팡이가 보이면 전문 세척을 권해요.'
@@ -1253,6 +1277,7 @@
     const ids = [];
     (s.need || []).forEach(id => { if (!ids.includes(id)) ids.push(id); });
     (s.tools || []).forEach(id => { if (!ids.includes(id)) ids.push(id); });
+    (s.extra || []).forEach(id => { if (!ids.includes(id)) ids.push(id); });
     return ids.map(id => ({ id, ...(PRODUCTS[id] || { name: detName(id), desc: '' }) }));
   }
 
