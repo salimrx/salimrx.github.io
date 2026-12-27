@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>집안 얼룩·세제 처방전</title>
+<meta name="description" content="옷 말고 집 전체! 얼룩 22종을 우리 집 세제 9종으로 바로 해결하고, 락스+산 같은 위험 조합을 미리 차단해 주는 무료 웹 처방전.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집안 얼룩·세제 처방전">
+<meta property="og:title" content="🧴 집안 얼룩·세제 처방전 | 얼룩 22종·세제 9종 무료">
+<meta property="og:description" content="크레파스·커피·곰팡이·탄 냄비까지 3분~30분 코스로 해결! 우리 집 세제로 바로 가능한 처방만 골라 주고, 락스+구연산 같은 유독 조합은 차단해요.">
+<meta property="og:url" content="https://salimrx.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="🧴 집안 얼룩·세제 처방전 | 얼룩 22종·세제 9종 무료">
+<meta name="twitter:description" content="크레파스·커피·곰팡이·탄 냄비까지 3분~30분 코스로 해결! 위험 조합은 미리 차단하는 무료 웹 처방전.">
+<style>
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-2: #eef3f1;
+    --ink: #16221f;
+    --muted: #566863;
+    --line: #d9e3df;
+    --accent: #0f766e;
+    --accent-soft: #e3f3f1;
+    --accent-ink: #ffffff;
+    --danger: #b91c1c;
+    --danger-soft: #feeaea;
+    --warn: #a16207;
+    --warn-soft: #fef6df;
+    --ok: #15803d;
+    --ok-soft: #e6f6ec;
+    --shadow: 0 2px 10px rgba(22, 34, 31, 0.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1615;
+      --surface: #17211f;
+      --surface-2: #1f2d2a;
+      --ink: #edf4f2;
+      --muted: #9eb0aa;
+      --line: #2a3b37;
+      --accent: #2dd4bf;
+      --accent-soft: #143632;
+      --accent-ink: #07221f;
+      --danger: #f87171;
+      --danger-soft: #3a1818;
+      --warn: #facc15;
+      --warn-soft: #352b12;
+      --ok: #4ade80;
+      --ok-soft: #143220;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .mvp-badge {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  /* Navigation Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, color .15s, transform .1s;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-head .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Alert banner */
+  .alert-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    border: 1px solid transparent;
+  }
+  .alert-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+  .alert-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+  .alert-ok {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .alert-box strong { display: block; margin-bottom: 2px; font-size: 14px; }
+
+  /* Search & Filter */
+  .search-input {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    padding: 0 14px;
+    margin-bottom: 10px;
+  }
+  .search-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  /* Photo preview box */
+  .photo-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1.5px dashed var(--accent);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .photo-cta:active { opacity: 0.85; }
+  .photo-cta input { display: none; }
+  .photo-cta-text strong { display: block; font-size: 14.5px; color: var(--ink); }
+  .photo-cta-text span { font-size: 12.5px; color: var(--muted); }
+  .photo-btn-pill {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 999px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .photo-preview-wrap {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .photo-preview-wrap.show { display: block; }
+  .photo-preview-wrap img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .photo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Grid of stains */
+  .stain-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .stain-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stain-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    text-align: left;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 86px;
+    transition: transform .1s, border-color .15s;
+  }
+  .stain-card:active { transform: scale(0.98); }
+  .stain-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+  .stain-title {
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-miss { background: var(--warn-soft); color: var(--warn); }
+  .stain-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Detergent pantry grid */
+  .pantry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  @media (min-width: 680px) {
+    .pantry-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .det-btn {
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .det-btn:active { transform: scale(0.97); }
+  .det-btn.owned {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .det-btn .det-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .det-btn .det-tag {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .det-btn.owned .det-tag { color: var(--accent); font-weight: 600; }
+
+  /* Danger combo checker */
+  .combo-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  select.field {
+    min-height: 46px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  /* Modal sheet */
+  .sheet-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 18, 16, 0.55);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.25);
+  }
+  @media (min-width: 720px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 22px; }
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .close-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-list {
+    margin: 0 0 14px;
+    padding-left: 20px;
+  }
+  .step-list li {
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+  .det-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .det-chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .det-chip.have { background: var(--ok-soft); color: var(--ok); }
+  .det-chip.need { background: var(--warn-soft); color: var(--warn); }
+
+  /* Buttons */
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 0;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 10px 0 12px;
+  }
+  .timer-num {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .log-item:last-child { border-bottom: 0; }
+  .log-date { font-size: 12px; color: var(--muted); }
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 24px 10px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+  .prompt-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+  }
+
+  /* v2: 공유 버튼 · 수익화 슬롯 · 푸터 */
+  .share-btn {
+    width: 100%;
+    min-height: 52px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    transition: transform .1s, opacity .15s;
+  }
+  .share-btn:active { transform: scale(0.98); }
+  .share-main { font-size: 14.5px; font-weight: 800; color: var(--accent); }
+  .share-sub { font-size: 12px; color: var(--muted); }
+  .sheet-share { margin: 12px 0 0; }
+
+  .monetize-card, .partner-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    margin-top: 12px;
+  }
+  .monetize-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .monetize-head h4 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .slot-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid var(--warn);
+    white-space: nowrap;
+  }
+  .slot-badge-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  .prod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .prod-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .prod-card:active { transform: scale(0.98); }
+  .prod-card.is-placeholder { border-style: dashed; }
+  .prod-info, .missing-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .prod-name { font-size: 14px; font-weight: 700; }
+  .prod-desc { font-size: 12px; color: var(--muted); }
+  .prod-cta {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .prod-card.is-placeholder .prod-cta { color: var(--muted); }
+  .disclosure {
+    margin: 9px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .partner-card {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .partner-card .slot-badge { background: var(--surface); }
+  .partner-desc {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .partner-btn {
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+  }
+  .missing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    min-height: 52px;
+  }
+  .mini-cta {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .helper-note {
+    margin: 0 0 9px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .missing-empty {
+    padding: 8px 2px;
+    font-size: 13.5px;
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .copy-missing-btn { width: 100%; margin-top: 9px; }
+  .app-footer {
+    margin-top: 6px;
+    padding: 8px 4px 0;
+    border-top: 1px solid var(--line);
+  }
+  .app-footer .disclosure { margin-top: 8px; }
+  .footer-meta {
+    margin: 4px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .share-backdrop { z-index: 60; }
+  .share-sheet { max-width: 520px; }
+  .share-text {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: Pretendard, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+    margin: 0 0 10px;
+    color: var(--ink);
+    outline: none;
+  }
+  .share-text:focus { border-color: var(--accent); }
+  .share-hint {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .share-ok {
+    margin: 9px 0 0;
+    min-height: 19px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ok);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>집안 얼룩·세제 처방전</h1>
+      <p class="subtitle">옷 말고 집 전체! 얼룩 22종 · 우리 집 세제로 바로 해결 + 위험 조합 차단</p>
+    </div>
+    <span class="mvp-badge">v2 · 무료</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="rx" role="tab">얼룩 처방전</button>
+    <button class="tab-btn" data-tab="pantry" role="tab">세제 창고·경고</button>
+    <button class="tab-btn" data-tab="log" role="tab">청소 기록</button>
+  </nav>
+
+  <!-- TAB 1: 얼룩 처방전 -->
+  <section id="panel-rx" class="panel active">
+    <label class="photo-cta">
+      <input type="file" id="photoInput" accept="image/*" capture="environment">
+      <div class="photo-cta-text">
+        <strong>얼룩 사진 찍어 보기 (시제품 미리보기)</strong>
+        <span>정식 앱에선 사진 1장으로 소재·얼룩·세제를 자동 진단해요</span>
+      </div>
+      <span class="photo-btn-pill">사진 선택</span>
+    </label>
+
+    <div id="photoPreviewWrap" class="photo-preview-wrap">
+      <img id="photoPreview" alt="선택한 얼룩 사진 미리보기">
+      <div class="photo-actions">
+        <a class="btn-primary" style="flex:1" href="prompt:집안 얼룩·세제 처방전 미니앱에 방금 사진 올렸어요. 이 얼룩 지우는 법을 우리 집 세제 기준으로 알려주세요!">가비서에게 사진 진단 요청</a>
+        <button type="button" class="btn-secondary" id="clearPhotoBtn">닫기</button>
+      </div>
+    </div>
+
+    <div id="ownedDangerBanner"></div>
+
+    <button type="button" class="share-btn" id="shareAppBtn">
+      <span class="share-main">이 처방전 카톡/친구에게 공유</span>
+      <span class="share-sub">4줄 요약이 복사돼요 · 카톡·문자에 붙여넣기</span>
+    </button>
+
+    <input type="search" id="searchInput" class="search-input" placeholder="예: 크레파스, 곰팡이, 탄 냄비, 커피, 기름때...">
+
+    <div class="chip-row" id="catChips"></div>
+
+    <div class="stain-grid" id="stainGrid"></div>
+  </section>
+
+  <!-- TAB 2: 세제 창고·위험 조합 -->
+  <section id="panel-pantry" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <h2>우리 집 세제 창고</h2>
+        <span class="hint">터치해서 보유 여부 체크 (자동 저장)</span>
+      </div>
+      <div class="pantry-grid" id="pantryGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>없는 세제 한 번에 장바구니 보기</h2>
+        <span class="slot-badge" id="missingSlotBadge">제휴 링크 슬롯(예시)</span>
+      </div>
+      <div id="missingHelper"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>두 세제 섞어도 될까?</h2>
+        <span class="hint">즉시 안전 확인</span>
+      </div>
+      <div class="combo-pair">
+        <select id="comboA" class="field" aria-label="첫 번째 세제"></select>
+        <select id="comboB" class="field" aria-label="두 번째 세제"></select>
+      </div>
+      <div id="comboResult"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>절대 섞으면 안 되는 대표 조합</h2>
+      </div>
+      <div class="alert-box alert-danger">
+        <strong>락스(염소계) + 구연산 / 식초 / 산성 세정제</strong>
+        유독 염소가스 발생! 밀폐된 욕실에서 호흡기 손상 위험이 있어요.
+      </div>
+      <div class="alert-box alert-danger">
+        <strong>락스(염소계) + 암모니아 / 화장실 청소액</strong>
+        유독 클로라민 가스 발생. 락스는 반드시 찬물에 단독 희석하세요.
+      </div>
+      <div class="alert-box alert-warn" style="margin-bottom:0">
+        <strong>과탄산소다 + 구연산 / 식초</strong>
+        거품이 폭발하며 서로 중화돼 세척력이 뚝 떨어져요. 순서대로 헹군 뒤 따로 쓰세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 청소 기록 -->
+  <section id="panel-log" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <h2>내 청소 완료 기록</h2>
+        <span class="hint" id="logCount">0건</span>
+      </div>
+      <div id="logList"></div>
+      <a class="prompt-link" href="prompt:집안 얼룩·세제 처방전 미니앱에 없는 얼룩이나 세제를 추가하고 싶어요!">새 얼룩·세제 추가 요청하기</a>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="disclosure">이 포스팅/앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="footer-meta">집안 얼룩·세제 처방전 v2 · 무료 웹앱 · 얼룩 22종 / 세제 9종</p>
+  </footer>
+</div>
+
+<!-- Detail Modal -->
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<div class="sheet-backdrop share-backdrop" id="shareBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet share-sheet" id="shareContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  /* ============================================================
+     ① 쿠팡 파트너스 설정 (여기만 바꾸면 1분 만에 수익화!)
+     - 아래 COUPANG_LINKS 값에 실제 쿠팡 파트너스 링크
+       (예: https://link.coupang.com/a/xxxxxx)를 하나씩 넣어 주세요.
+     - PLACEHOLDER_COUPANG_LINK 그대로면 '제휴 링크 슬롯(예시)'로 표시되고,
+       누르면 안내 문구만 떠요(외부로 이동 안 함).
+     ============================================================ */
+  const PLACEHOLDER_COUPANG_LINK = 'https://link.coupang.com/a/PLACEHOLDER';
+  const COUPANG_LINKS = {
+    baking: 'https://link.coupang.com/a/jOOoKHESDQ',
+    percarb: 'https://link.coupang.com/a/jOOqOde4iG',
+    citric: 'https://link.coupang.com/a/jOOsRqzLX2',
+    bleach: 'https://link.coupang.com/a/jOOvmDKJHg',
+    dish: 'https://link.coupang.com/a/jOOw5bwajs',
+    neutral: 'https://link.coupang.com/a/jOOza9OxW0',
+    vinegar: 'https://link.coupang.com/a/jOOA17uUbA',
+    alcohol: 'https://link.coupang.com/a/jOOC4Yusfc',
+    h2o2: 'https://link.coupang.com/a/jOOE0gnFsW',
+    moldgel: 'https://link.coupang.com/a/jOOG0YZxJI',
+    microfiber: 'https://link.coupang.com/a/jOOJh2DIiW',
+    scraper: 'https://link.coupang.com/a/jOOLjNy3Ai',
+    brush: 'https://link.coupang.com/a/jOONs26el2',
+    squeegee: 'https://link.coupang.com/a/jOOPwMFU3o',
+    gloves: 'https://link.coupang.com/a/jOORu4nNiC'
+  };
+
+  /* ============================================================
+     ② 고단가 청소업체 연결 CTA 설정
+     - url 에 실제 제휴/추천 링크(숨고·미소 등)를 넣으면 버튼이 활성화돼요.
+     - PLACEHOLDER_PARTNER_LINK 그대로면 '제휴 슬롯(예시)' 안내만 표시.
+     ============================================================ */
+  const PLACEHOLDER_PARTNER_LINK = 'https://example.com/PARTNER_PLACEHOLDER';
+  const PARTNER_CONFIG = {
+    url: PLACEHOLDER_PARTNER_LINK,
+    title: '그래도 안 지워진다면? 전문가에게 맡기기',
+    label: '숨고/미소 등 전문 청소 견적 보기 (제휴 슬롯)',
+    desc: '소파·매트리스·카펫·욕실 곰팡이는 홈클리닝 전문 업체가 1회 방문으로 해결해요. 무료 견적을 먼저 받아 비교해 보세요.'
+  };
+
+  // 얼룩별 추천템 카드에 쓰는 상품 카탈로그 (세제 9종 + 도구 6종)
+  const PRODUCTS = {
+    baking: { name: '엄마의선택 베이킹소다 2kg', desc: '약알칼리 · 연마·탈취' },
+    percarb: { name: '탐사 과탄산소다 5kg', desc: '산소계 표백 · 찌든 때' },
+    citric: { name: '탐사 프리미엄 구연산 1kg', desc: '산성 · 물때·석회' },
+    bleach: { name: '유한락스 멀티액션 레귤러 1.8L×2', desc: '살균·곰팡이 (단독 사용)' },
+    dish: { name: '부케가르니 에코 주방세제 무향 750ml×3', desc: '기름기 분해' },
+    neutral: { name: '울샴푸 오리지널 3L', desc: '매트·가죽 안전' },
+    vinegar: { name: '해표 양조식초 1.8L×2', desc: '산성 · 물때·냄새' },
+    alcohol: { name: '더블유제약 소독용 에탄올 스프레이 500ml', desc: '잉크·스티커·살균' },
+    h2o2: { name: '삼현 과산화수소수 250ml×10', desc: '혈액·곰팡이 보조' },
+    moldgel: { name: '홈스타 바르는 곰팡이 싹 120ml×2', desc: '욕실·패킹·세탁조 곰팡이' },
+    microfiber: { name: '코멧 키친 극세사 행주 5매', desc: '소파·가죽·유리 닦기' },
+    scraper: { name: '리빙홈디테일 인덕션 스크래퍼 세트', desc: '세라믹 상판 탄 자국' },
+    brush: { name: '코멧 3 in 1 틈새 청소솔', desc: '창틀·후드·패킹 틈새' },
+    squeegee: { name: '모나코올리브 유리창 물기제거 스퀴지', desc: '샤워부스·거울 마무리' },
+    gloves: { name: '코멧 키친 고무장갑 5세트', desc: '락스·과탄산 사용 시 필수' }
+  };
+
+  const DETERGENTS = [
+    { id: 'baking', name: '베이킹소다', role: '약알칼리 · 연마/탈취' },
+    { id: 'percarb', name: '과탄산소다', role: '산소계 표백 · 찌든 때' },
+    { id: 'citric', name: '구연산', role: '산성 · 물때/석회' },
+    { id: 'bleach', name: '락스(염소계)', role: '살균·곰팡이 (단독!)' },
+    { id: 'dish', name: '주방세제', role: '중성 · 기름기 분해' },
+    { id: 'neutral', name: '중성세제', role: '울·실크·매트 안전' },
+    { id: 'vinegar', name: '식초', role: '산성 · 물때/냄새' },
+    { id: 'alcohol', name: '소독용 알코올', role: '잉크·스티커·살균' },
+    { id: 'h2o2', name: '과산화수소', role: '혈액·곰팡이 보조' }
+  ];
+
+  const DEFAULT_OWNED = { baking: true, citric: true, dish: true, neutral: true, bleach: false, percarb: true, vinegar: true, alcohol: false, h2o2: false };
+
+  const STAINS = [
+    {
+      id: 'mat-crayon', cat: '거실·아이', title: '아기 매트 크레파스·색연필',
+      surface: 'PVC/PE 폴더매트', need: ['baking', 'dish'], minutes: 3, tools: ['microfiber'],
+      never: '매직블럭·아세톤으로 세게 문지르면 코팅이 벗겨져 얼룩이 더 잘 배어요!',
+      steps: ['물티슈로 표면 가루를 먼저 털어내세요.', '베이킹소다 + 주방세제를 1:1로 갠 페이스트를 얹으세요.', '부드러운 스펀지나 극세사 천으로 원 그리듯 살살 문질러요.', '젖은 행주로 잔여물 없이 2번 닦아 마무리하세요.'],
+      buyTip: '안 지워지면 소독용 알코올을 면봉에만 소량 묻혀 톡톡 두드리세요(매트 구석 먼저 테스트).'
+    },
+    {
+      id: 'sofa-coffee', cat: '거실·아이', title: '패브릭 소파 커피·주스',
+      surface: '패브릭/아쿠아텍스', need: ['dish', 'baking'], minutes: 5, tools: ['microfiber'], partner: true,
+      never: '뜨거운 물·비벼 닦기 금지! 커피 색소가 섬유 속으로 번지고 고착돼요.',
+      steps: ['마른 키친타월로 절대 문지르지 말고 꾹꾹 눌러 액체만 빨아내세요.', '미지근한 물 200ml에 주방세제 3방울을 타 거품을 얹으세요.', '바깥쪽에서 안쪽으로 톡톡 두드려 옮겨 닦아요.', '냄새가 남으면 마른 뒤 베이킹소다를 뿌리고 10분 후 청소기로 흡입!'],
+      buyTip: '발수 코팅 소파라면 주방세제 대신 중성세제를 소량만 쓰세요.'
+    },
+    {
+      id: 'wall-pen', cat: '거실·아이', title: '벽지 볼펜·유성매직',
+      surface: '실크벽지', need: ['alcohol', 'baking'], minutes: 3,
+      never: '물 묻힌 걸레로 넓게 문지르면 종이·실크벽지 이음새가 울고 번져요.',
+      steps: ['소독용 알코올을 면봉 끝에 아주 조금만 묻히세요.', '선 위를 따라 콕콕 찍어 잉크를 녹여 키친타월에 옮겨요.', '잔흔이 남으면 베이킹소다 물을 적신 천으로 톡톡 두드리세요.', '마른 천으로 물기를 바로 닦아 마무리합니다.'],
+      buyTip: '합지(종이) 벽지는 알코올에도 번질 수 있으니 안 보이는 아래쪽에 꼭 테스트하세요.'
+    },
+    {
+      id: 'sofa-pee', cat: '거실·아이', title: '매트리스·소파 소변/구토 냄새',
+      surface: '패브릭/침구', need: ['baking', 'vinegar'], minutes: 15, partner: true,
+      never: '향수·탈취제로 덮으면 암모니아 냄새와 섞여 더 역해져요.',
+      steps: ['건더기 제거 후 마른 수건으로 최대한 수분을 눌러 빼세요.', '물 1컵 + 식초 2큰술을 가볍게 분무해 5분 두세요.', '수건을 덮어 다시 꾹꾹 눌러 물기를 흡수합니다.', '베이킹소다를 넉넉히 뿌려 완전히 마른 뒤 청소기로 빨아들이세요.'],
+      buyTip: '구토 직후엔 락스 금지! 먼저 찬물과 중성세제로 닦아내세요.'
+    },
+    {
+      id: 'carpet-oil', cat: '거실·아이', title: '러그·카펫 음식 기름 얼룩',
+      surface: '단모/장모 러그', need: ['baking', 'dish'], minutes: 10, tools: ['microfiber'], partner: true,
+      never: '물부터 뿌리면 기름이 섬유 깊숙이 밀려 들어가요.',
+      steps: ['베이킹소다를 얼룩 위에 두껍게 덮고 10분간 기름을 흡착시키세요.', '청소기나 빗으로 가루를 털어내세요.', '주방세제 푼 미지근한 물로 바깥→안쪽으로 두드리듯 닦아내요.', '깨끗한 물 적신 수건으로 세제를 빼고 바짝 말립니다.'],
+      buyTip: '오래된 기름 얼룩엔 과탄산소다 대신 주방세제+온수 반복이 안전해요.'
+    },
+    {
+      id: 'burnt-pot', cat: '주방', title: '새까맣게 탄 스테인리스 냄비',
+      surface: '스테인리스(코팅 냄비 제외)', need: ['baking', 'citric'], minutes: 15,
+      never: '철수세미로 박박 긁으면 기스가 생겨 다음부터 더 쉽게 타요!',
+      steps: ['탄 부분이 잠기게 물을 붓고 베이킹소다 2큰술을 풀어 10분 끓이세요.', '불을 끄고 식힌 뒤 실리콘 주걱이나 부드러운 수세미로 밀어내요.', '남은 무지개빛·하얀 자국은 헹군 뒤 구연산 1큰술 물로 다시 한 번 가볍게 닦으세요.'],
+      buyTip: '베이킹소다와 구연산은 절대 같은 물에 동시에 넣지 말고 헹군 뒤 차례로 쓰세요.'
+    },
+    {
+      id: 'induction-burn', cat: '주방', title: '인덕션 상판 탄 자국',
+      surface: '세라믹 유리', need: ['baking', 'dish'], minutes: 5, tools: ['scraper', 'microfiber'],
+      never: '뜨거운 상태에서 찬물·세제를 뿌리면 상판 유리 열충격 위험!',
+      steps: ['상판이 완전히 식은 뒤 베이킹소다 + 주방세제를 되직하게 바르세요.', '랩을 덮어 5분 불립니다.', '젖은 키친타월로 부드럽게 닦아내고 전용 스크래퍼는 눕혀서 살살만 쓰세요.', '마른 극세사 천으로 물기 자국을 없애 마무리!'],
+      buyTip: '전용 인덕션 클리너가 없어도 베이킹소다 페이스트면 90% 해결돼요.'
+    },
+    {
+      id: 'sink-scale', cat: '주방', title: '싱크대·수전 하얀 물때',
+      surface: '스테인리스 수전·볼', need: ['citric'], minutes: 10, tools: ['microfiber'],
+      never: '락스를 수전에 오래 두면 부식·변색돼요.',
+      steps: ['물 200ml에 구연산 1작은술을 녹여 분무하세요.', '수전엔 키친타월을 감싸고 뿌려 10분 불립니다.', '부드러운 수세미로 닦은 뒤 찬물로 충분히 헹궈요.', '마른 수건으로 물기를 완전히 닦아야 광택이 오래 가요.'],
+      buyTip: '구연산이 없으면 식초로 대체 가능(식초는 1:1 물 희석).'
+    },
+    {
+      id: 'hood-grease', cat: '주방', title: '레인지후드 망 끈적한 기름때',
+      surface: '알루미늄/스텐 망', need: ['percarb', 'dish'], minutes: 20, tools: ['brush', 'gloves'], partner: true,
+      never: '밀폐된 곳에서 뜨거운 과탄산소다 증기를 가까이서 들이마시지 마세요. 꼭 환기!',
+      steps: ['후드 망이 잠기는 비닐·싱크대에 뜨거운 물(60도)을 받으세요.', '과탄산소다 2큰술 + 주방세제 1펌프를 풀고 15~20분 담가 둡니다.', '칫솔로 틈새 기름을 살살 쓸어내고 찬물로 헹궈 말리세요.'],
+      buyTip: '알루미늄 재질은 과탄산에 오래 담그면 거뭇해질 수 있어 10분 이내로!'
+    },
+    {
+      id: 'board-smell', cat: '주방', title: '플라스틱 도마·행주 누런 때/쉰내',
+      surface: 'PP도마·면 행주', need: ['percarb'], minutes: 20,
+      never: '락스와 과탄산소다를 섞어 쓰지 마세요!',
+      steps: ['뜨거운 물에 과탄산소다 1~2큰술을 녹이세요.', '행주나 도마를 20분 이상 담가 둡니다(환기 필수).', '주방세제로 가볍게 문질러 헹군 뒤 햇볕에 바짝 말리세요.'],
+      buyTip: '나무 도마는 과탄산 대신 굵은소금+식초/레몬 문지르기가 안전해요.'
+    },
+    {
+      id: 'micro-grease', cat: '주방', title: '전자레인지 찌든 기름·냄새',
+      surface: '내부 코팅벽', need: ['baking', 'vinegar'], minutes: 5,
+      never: '스팀 직후 뜨거운 김에 손 데이지 않게 2분 식혀 여세요.',
+      steps: ['내열 컵에 물 1컵 + 식초 1큰술(또는 레몬조각)을 넣으세요.', '전자레인지 3분 돌려 내부에 스팀을 꽉 채웁니다.', '2분 뜸 들인 뒤 키친타월로 벽면을 한 번에 쓱 닦아내세요.'],
+      buyTip: '식초 냄새가 싫으면 베이킹소다 1큰술 넣은 물로 돌려도 같아요.'
+    },
+    {
+      id: 'bath-mold', cat: '욕실', title: '실리콘 검은 곰팡이',
+      surface: '욕실 실리콘·줄눈', need: ['bleach'], minutes: 30, tools: ['moldgel', 'gloves'], partner: true,
+      never: '구연산·식초·욕실 세정제와 절대 혼합 금지! 유독 염소가스 발생!',
+      steps: ['창문을 열거나 환풍기를 켜고 고무장갑·마스크를 착용하세요.', '실리콘 물기를 완전히 마르게 닦습니다(물기 있으면 효과↓).', '키친타월을 가늘게 접어 얹고 락스(또는 젤형)를 충분히 적셔 30분~1시간 두세요.', '찬물로 잔여물 없이 꼼꼼히 헹궈 마무리하세요.'],
+      buyTip: '락스가 없다면 집에 과산화수소+베이킹소다 조합으로 1차 완화 후 젤형 락스 구매 추천.'
+    },
+    {
+      id: 'bath-glass', cat: '욕실', title: '샤워부스 유리 뿌연 물때',
+      surface: '강화유리·거울', need: ['citric', 'dish'], minutes: 10, tools: ['squeegee'],
+      never: '강한 연마 수세미는 유리 표면에 미세 기스를 내요.',
+      steps: ['물 200ml에 구연산 1큰술을 녹여 유리에 듬뿍 뿌리세요.', '키친타월을 붙여 10분 불린 뒤 부드러운 스펀지로 닦아냅니다.', '찬물로 헹군 뒤 스퀴지로 물기를 긁어 마무리하세요.'],
+      buyTip: '기름(비누껍질)이 섞인 물때는 주방세제로 1차 닦은 뒤 구연산 쓰면 반짝여요.'
+    },
+    {
+      id: 'toilet-ring', cat: '욕실', title: '변기 노란 요석·냄새',
+      surface: '도기 변기', need: ['citric'], minutes: 20, tools: ['brush', 'gloves'],
+      never: '락스 부어 둔 상태에서 구연산/식초를 추가로 붓지 마세요!',
+      steps: ['먼저 물을 한 번 내리고, 구연산 가루 2큰술을 요석 위에 뿌려 두세요.', '20분 뒤 변기솔로 꼼꼼히 문지르고 물을 내립니다.', '살균이 필요하면 다음 날 락스만 단독으로 쓰세요.'],
+      buyTip: '평소엔 구연산만 주 1회 돌려도 냄새와 노란 링이 확 줄어요.'
+    },
+    {
+      id: 'towel-smell', cat: '욕실', title: '수건 쉰내·꿉꿉한 냄새',
+      surface: '면 수건', need: ['percarb'], minutes: 30,
+      never: '섬유유연제를 많이 쓰면 수건 코팅이 쌓여 냄새가 더 심해져요!',
+      steps: ['60도 온수에 과탄산소다 2~3큰술을 완전히 녹이세요.', '수건을 넣고 30분 불린 뒤 세탁기로 헹굼 추가해 돌리세요.', '마지막 헹굼에 식초 1큰술(과탄산 뺀 상태) 넣으면 뽀송해져요.'],
+      buyTip: '과탄산소다와 식초는 세탁 통에 같이 넣지 말고, 헹굼 단계에만 따로 쓰세요.'
+    },
+    {
+      id: 'shirt-collar', cat: '옷·기타', title: '흰 셔츠 목·겨드랑이 황변',
+      surface: '면·혼방 흰 옷', need: ['percarb', 'dish'], minutes: 20,
+      never: '염소계 락스는 단백질(땀) 황변과 만나 오히려 누렇게 고착될 수 있어요!',
+      steps: ['얼룩 부위에 주방세제 한 방울을 묻혀 피지를 먼저 분해하세요.', '따뜻한 물에 과탄산소다 1큰술을 녹여 20분 담가 둡니다.', '비비지 말고 손바닥으로 톡톡 눌러 헹군 뒤 평소대로 세탁하세요.'],
+      buyTip: '실크·울 소재는 과탄산 금지! 중성세제만 사용하세요.'
+    },
+    {
+      id: 'baby-poop', cat: '옷·기타', title: '아기 옷 응가·이유식 얼룩',
+      surface: '면 유아복', need: ['dish', 'percarb'], minutes: 20,
+      never: '뜨거운 물로 먼저 헹구면 이유식/단백질 얼룩이 섬유에 익어 버려요!',
+      steps: ['즉시 찬물로 얼룩 뒤쪽에서 앞으로 씻어내세요.', '주방세제나 아기 세탁비누로 거품 내어 살살 비빈 뒤 헹굽니다.', '노란 자국이 남으면 따뜻한 물+과탄산소다에 20분 담근 뒤 2번 이상 헹궈요.'],
+      buyTip: '헹군 뒤 직사광선(햇볕)에 널면 천연 표백 효과로 노란 자국이 싹 날아가요!'
+    },
+    {
+      id: 'leather-stain', cat: '옷·기타', title: '가죽 소파·가방 생활 오염',
+      surface: '천연/인조가죽', need: ['neutral'], minutes: 3, tools: ['microfiber'], partner: true,
+      never: '알코올·물티슈·매직블럭은 가죽 코팅과 색을 벗겨 버려요!',
+      steps: ['마른 극세사 천으로 먼지를 먼저 닦아내세요.', '중성세제 1방울 탄 미지근한 물에 천을 적셔 꼭 짭니다.', '결을 따라 살살 닦고 즉시 마른 천으로 물기를 제거하세요.'],
+      buyTip: '청소 후엔 가죽 전용 로션/크림으로 보습해 줘야 갈라짐이 안 생겨요.'
+    },
+    {
+      id: 'washer-mold', cat: '욕실', title: '세탁조 곰팡이·검은 때',
+      surface: '세탁기 통·고무패킹', need: ['percarb'], tools: ['moldgel', 'brush'], minutes: 40,
+      never: '과탄산소다와 락스(염소계)를 같은 물에 섞으면 유독 가스! 따로 쓰고 반드시 환기하세요.',
+      steps: ['세탁조에 60도 온수를 가득 받고 과탄산소다 1컵(약 200g)을 넣으세요.', '표준 코스로 1회 돌린 뒤 헹굼을 추가해 검은 부유물을 빼냅니다.', '고무패킹 틈새는 물기를 닦고 젤형 락스를 키친타월에 묻혀 30분 따로 두세요(과탄산과 섞지 않기!).', '문을 활짝 열어 완전히 건조하고, 2~4주마다 반복하면 검은 때가 확 줄어요.'],
+      buyTip: '세탁 후 문을 닫지 말고 환기하면 곰팡이가 덜 생겨요. 고무패킹이 깊게 검어지면 패킹 교체가 빠릅니다.'
+    },
+    {
+      id: 'fridge-mold', cat: '주방', title: '냉장고 고무패킹 곰팡이',
+      surface: '냉장고 도어 패킹', need: ['bleach'], tools: ['moldgel', 'brush'], minutes: 20,
+      never: '구연산·식초·알코올과 섞으면 유독 가스! 반드시 환기하고 고무장갑을 끼세요.',
+      steps: ['마른 천으로 패킹의 물기를 먼저 닦아내세요.', '물 1L에 락스 10ml를 희석한 물에 키친타월을 적셔 패킹 홈에 얹고 15~20분 둡니다.', '칫솔로 홈을 살살 닦은 뒤 젖은 천으로 잔여 락스를 2~3번 닦아냅니다.', '문을 닫지 말고 완전히 말린 뒤 식재료를 넣으세요(냄새·잔여물 제거 필수).'],
+      buyTip: '곰팡이가 검게 파고들면 젤형 락스가 편해요. 패킹은 1년에 한 번 교체도 방법이에요.'
+    },
+    {
+      id: 'window-sill', cat: '창·가전', title: '창틀 묵은 먼지·빗물 얼룩',
+      surface: 'PVC 창틀·유리', need: ['baking', 'dish'], tools: ['brush', 'microfiber'], minutes: 15,
+      never: '락스와 구연산·식초를 섞지 말고, 알루미늄 창틀엔 강한 산성 세제를 쓰지 마세요(변색 위험).',
+      steps: ['마른 솔이나 청소기로 창틀 홈의 마른 먼지를 먼저 빼내세요.', '물 1컵에 베이킹소다 1큰술 + 주방세제 3방울을 풀어 틈새에 뿌립니다.', '칫솔로 홈을 따라 문지르고 마른 키친타월로 닦아냅니다.', '젖은 극세사 천으로 한 번 더 닦고 창을 열어 말리세요.'],
+      buyTip: '빗물 물때가 남으면 구연산을 따로 풀어 유리·수전에만 닦고 꼭 헹구세요(베이킹소다와 섞지 않기!).'
+    },
+    {
+      id: 'ac-filter', cat: '창·가전', title: '에어컨 필터 먼지·냄새',
+      surface: '벽걸이·스탠드 필터', need: ['dish', 'baking'], tools: ['brush'], minutes: 15,
+      never: '필터를 세제 물에 오래 담그거나 락스·강한 세제를 쓰지 마세요. 직사광선 건조도 금지!',
+      steps: ['전원을 끄고 플러그를 뺀 뒤 필터를 꺼내 청소기로 먼지를 가볍게 빼냅니다.', '미지근한 물에 주방세제 2~3방울(또는 베이킹소다 1큰술)을 풀고 부드러운 솔로 씻어요.', '흐르는 물에 충분히 헹군 뒤 그늘에서 보풀이 안 나게 완전히 말립니다.', '냄새가 남으면 베이킹소다를 살짝 뿌렸다 털어내고, 완전히 마른 뒤 장착하세요.'],
+      buyTip: '2주~1개월마다 1회 씻어 주면 전기료와 냄새가 같이 잡혀요. 내부에 곰팡이가 보이면 전문 세척을 권해요.'
+    }
+  ];
+
+  const CATS = ['전체', '거실·아이', '주방', '욕실', '옷·기타', '창·가전'];
+
+  // Safe localStorage helpers (one key per setting/item!)
+  function getBool(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      if (v === null) return fallback;
+      return v === '1';
+    } catch { return fallback; }
+  }
+  function setBool(key, val) {
+    try { localStorage.setItem(key, val ? '1' : '0'); } catch {}
+  }
+  function getOwned() {
+    const out = {};
+    DETERGENTS.forEach(d => { out[d.id] = getBool('det_' + d.id, !!DEFAULT_OWNED[d.id]); });
+    return out;
+  }
+  function getLogs() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('log_')) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.title) items.push({ key: k, ...parsed });
+        }
+      }
+    } catch {}
+    return items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  }
+
+  let currentCat = '전체';
+  let currentQuery = '';
+  let timerId = null;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function detName(id) {
+    const f = DETERGENTS.find(d => d.id === id);
+    return f ? f.name : id;
+  }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function isPlaceholderLink(url) {
+    return !url || url === '#' || url.indexOf('PLACEHOLDER') !== -1;
+  }
+
+  function copyViaTextarea(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch { return false; }
+  }
+
+  function selectElementText(el) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch {}
+  }
+
+  /* 공유 모달: WebView에서도 동작하도록 선택 가능한 요약 글 + 공유 시트(.txt) + 복사 시도 */
+  function openShareModal(opts) {
+    const modal = document.getElementById('shareContent');
+    const fileHref = 'data:text/plain;charset=utf-8,' + encodeURIComponent(opts.text);
+    modal.innerHTML = `
+      <div class="sheet-head">
+        <div>
+          <h3>${esc(opts.title || '이 처방전 카톡/친구에게 공유')}</h3>
+          <div class="stain-meta" style="margin-top:4px">${esc(opts.subtitle || '4줄 요약이에요 · 길게 눌러 복사하거나 공유 시트로 보내세요')}</div>
+        </div>
+        <button type="button" class="close-btn" id="closeShareBtn" aria-label="닫기">×</button>
+      </div>
+      <div class="share-text" id="shareText" tabindex="0">${esc(opts.text)}</div>
+      <p class="share-hint">휴대폰에서는 위 글을 길게 눌러 '복사'한 뒤 카톡에 붙여넣어 주세요.</p>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn-secondary" id="copyShareBtn">복사하기</button>
+        <a class="btn-primary" id="shareFileBtn" href="${esc(fileHref)}" download="${esc(opts.fileName || '집안얼룩-처방전.txt')}">공유 시트로 보내기</a>
+      </div>
+      <p class="share-ok" id="shareOk"></p>
+    `;
+    document.getElementById('shareBackdrop').classList.add('open');
+    const shareTextEl = document.getElementById('shareText');
+    const okEl = document.getElementById('shareOk');
+    const close = () => document.getElementById('shareBackdrop').classList.remove('open');
+    document.getElementById('closeShareBtn').addEventListener('click', close);
+    document.getElementById('copyShareBtn').addEventListener('click', () => {
+      const ok = copyViaTextarea(opts.text);
+      if (ok) {
+        okEl.textContent = '복사됐어요! 카톡·문자에 붙여넣어 주세요.';
+      } else {
+        selectElementText(shareTextEl);
+        okEl.textContent = '위 글을 길게 눌러 복사해 주세요.';
+      }
+    });
+  }
+
+  const APP_SHARE_TEXT = [
+    '🧴 집안 얼룩·세제 처방전 (무료)',
+    '✅ 얼룩 22종 + 세제 9종 · 우리 집 세제로 바로 가능한 처방만 골라줘요',
+    '⚠️ 락스 + 구연산/식초 = 유독 염소가스! 절대 섞지 마세요',
+    '💡 크레파스·커피·곰팡이·탄 냄비까지 3분~30분 코스로 해결'
+  ].join('\n');
+
+  function buildStainShareText(s) {
+    const dets = s.need.map(detName).join(' + ');
+    const circle = ['①', '②', '③', '④'];
+    const shortSteps = s.steps.slice(0, 3).map((t, i) => `${circle[i]} ${t}`).join(' ');
+    return [
+      `🧴 집안 얼룩·세제 처방전 | ${s.title}`,
+      `✅ 필요: ${dets} · 약 ${s.minutes}분`,
+      `방법: ${shortSteps}`,
+      `⚠️ 금지: ${s.never}`
+    ].join('\n');
+  }
+
+  function productListForStain(s) {
+    const ids = [];
+    (s.need || []).forEach(id => { if (!ids.includes(id)) ids.push(id); });
+    (s.tools || []).forEach(id => { if (!ids.includes(id)) ids.push(id); });
+    return ids.map(id => ({ id, ...(PRODUCTS[id] || { name: detName(id), desc: '' }) }));
+  }
+
+  function renderCoupangBlock(s) {
+    const items = productListForStain(s);
+    if (!items.length) return '';
+    const allPh = items.every(it => isPlaceholderLink(COUPANG_LINKS[it.id]));
+    const cards = items.map(it => {
+      const link = COUPANG_LINKS[it.id];
+      const ph = isPlaceholderLink(link);
+      const inner = `
+        <span class="prod-info">
+          <span class="prod-name">${esc(it.name)}</span>
+          <span class="prod-desc">${esc(it.desc)}</span>
+        </span>
+        <span class="prod-cta">${ph ? '링크 준비 중' : '쿠팡에서 보기'}</span>`;
+      if (ph) {
+        return `<button type="button" class="prod-card is-placeholder" data-ph="1">${inner}</button>`;
+      }
+      return `<a class="prod-card" href="${esc(link)}" target="_blank" rel="sponsored noopener">${inner}</a>`;
+    }).join('');
+    return `
+      <div class="monetize-card">
+        <div class="monetize-head">
+          <h4>이 얼룩에 딱 맞는 추천템 (쿠팡)</h4>
+          <span class="slot-badge">${allPh ? '제휴 링크 슬롯(예시)' : '쿠팡 파트너스 제휴'}</span>
+        </div>
+        <div class="prod-list">${cards}</div>
+        <p class="disclosure">이 포스팅/앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>`;
+  }
+
+  function renderPartnerBlock(s) {
+    if (!s.partner) return '';
+    const ph = isPlaceholderLink(PARTNER_CONFIG.url);
+    const cta = ph
+      ? `<button type="button" class="btn-primary partner-btn" data-ph-partner="1">${esc(PARTNER_CONFIG.label)}</button>`
+      : `<a class="btn-primary partner-btn" href="${esc(PARTNER_CONFIG.url)}" target="_blank" rel="sponsored noopener">${esc(PARTNER_CONFIG.label)}</a>`;
+    return `
+      <div class="partner-card">
+        <div class="monetize-head">
+          <h4>${esc(PARTNER_CONFIG.title)}</h4>
+          <span class="slot-badge">${ph ? '제휴 슬롯(예시)' : '제휴 파트너'}</span>
+        </div>
+        <p class="partner-desc">${esc(PARTNER_CONFIG.desc)}</p>
+        ${cta}
+      </div>`;
+  }
+
+  function checkCombo(a, b) {
+    if (!a || !b) return { level: 'neutral', title: '두 세제를 골라 보세요', body: '서로 섞어도 안전한지 바로 확인해 드려요.' };
+    if (a === b) return { level: 'ok', title: '같은 세제예요', body: '표기된 희석 비율만 지키고 환기하며 사용하세요.' };
+    const pair = [a, b].sort().join('+');
+    if (pair === 'bleach+citric' || pair === 'bleach+vinegar') {
+      return { level: 'danger', title: '절대 혼합 금지! 유독 염소가스 발생', body: '염소계 락스와 산성(구연산·식초)이 만나면 치명적인 염소가스가 나와요. 반드시 날짜를 달리해 따로 쓰고 충분히 헹구세요.' };
+    }
+    if (pair === 'alcohol+bleach') {
+      return { level: 'danger', title: '혼합 금지! 유해 클로로포름 생성 위험', body: '락스와 소독용 알코올을 섞으면 독성 가스가 생깁니다. 절대 함께 쓰지 마세요.' };
+    }
+    if (pair === 'bleach+h2o2' || pair === 'bleach+percarb') {
+      return { level: 'danger', title: '혼합 금지! 격렬한 산소·염소 반응', body: '락스와 산소계 표백제를 섞으면 거품 폭발과 유독 가스 위험이 있어요.' };
+    }
+    if (pair === 'citric+percarb' || pair === 'percarb+vinegar') {
+      return { level: 'warn', title: '비추천! 거품 폭발·세척력 상쇄', body: '알칼리(과탄산)와 산성(구연산·식초)이 만나 서로 중화돼 효과가 뚝 떨어져요. 헹군 뒤 순서대로 쓰세요.' };
+    }
+    if (pair === 'baking+citric' || pair === 'baking+vinegar') {
+      return { level: 'warn', title: '주의! 섞으면 거품만 나고 효과 약화', body: '시각적 거품은 커지지만 실제 세척력은 오히려 줄어듭니다. 따로 쓰는 게 훨씬 깨끗해요.' };
+    }
+    if (pair === 'baking+dish' || pair === 'dish+percarb') {
+      return { level: 'ok', title: '찰떡 조합! 안전하게 함께 사용 가능', body: '기름때와 찌든 때 분해에 좋은 조합이에요. 단, 과탄산 사용 시엔 환기하고 고무장갑 꼭 착용하세요.' };
+    }
+    return { level: 'ok', title: '일반적으로 병행 안전(주의 필요)', body: '특별한 독성 조합은 아니지만, 섞지 말고 표면에 순서대로 사용 후 헹구는 걸 권장해요.' };
+  }
+
+  function renderOwnedDangerBanner() {
+    const owned = getOwned();
+    const el = document.getElementById('ownedDangerBanner');
+    if (owned.bleach && (owned.citric || owned.vinegar)) {
+      const target = [owned.citric ? '구연산' : '', owned.vinegar ? '식초' : ''].filter(Boolean).join('·');
+      el.innerHTML = `<div class="alert-box alert-danger"><strong>우리 집 세제 경고: 락스 + ${target} 동시 보유 중</strong>욕실 청소할 때 절대 같은 날 함께 섞어 쓰지 마세요! 유독 염소가스가 발생합니다.</div>`;
+    } else {
+      el.innerHTML = '';
+    }
+  }
+
+  function renderCatChips() {
+    const el = document.getElementById('catChips');
+    el.innerHTML = CATS.map(c => `<button type="button" class="chip${c === currentCat ? ' active' : ''}" data-cat="${c}">${c}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        renderCatChips();
+        renderStains();
+      });
+    });
+  }
+
+  function renderStains() {
+    const owned = getOwned();
+    const q = currentQuery.trim().toLowerCase();
+    const filtered = STAINS.filter(s => {
+      if (currentCat !== '전체' && s.cat !== currentCat) return false;
+      if (!q) return true;
+      const hay = (s.title + ' ' + s.cat + ' ' + s.surface + ' ' + s.need.map(detName).join(' ') + ' ' + s.steps.join(' ')).toLowerCase();
+      return hay.includes(q);
+    });
+    const grid = document.getElementById('stainGrid');
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">검색 결과가 없어요.<br>다른 키워드(예: 곰팡이, 커피, 냄비)를 입력해 보세요.</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(s => {
+      const missing = s.need.filter(id => !owned[id]);
+      const ok = missing.length === 0;
+      const badge = ok
+        ? `<span class="status-pill pill-ok">바로 가능</span>`
+        : `<span class="status-pill pill-miss">${detName(missing[0])} 필요</span>`;
+      return `
+        <button type="button" class="stain-card" data-id="${s.id}">
+          <div class="stain-top">
+            <span class="stain-title">${s.title}</span>
+            ${badge}
+          </div>
+          <div class="stain-meta">${s.cat} · ${s.surface} · 약 ${s.minutes}분</div>
+        </button>`;
+    }).join('');
+    grid.querySelectorAll('.stain-card').forEach(card => {
+      card.addEventListener('click', () => openStain(card.dataset.id));
+    });
+  }
+
+  function openStain(id) {
+    clearInterval(timerId);
+    const s = STAINS.find(x => x.id === id);
+    if (!s) return;
+    const owned = getOwned();
+    const chips = s.need.map(did => {
+      const have = owned[did];
+      return `<span class="det-chip ${have ? 'have' : 'need'}">${have ? '보유 · ' : '없음 · '}${detName(did)}</span>`;
+    }).join('');
+    const missing = s.need.filter(did => !owned[did]);
+    const stepsHtml = s.steps.map(st => `<li>${st}</li>`).join('');
+    const totalSec = s.minutes * 60;
+    const mm = String(s.minutes).padStart(2, '0');
+
+    const sheet = document.getElementById('sheetContent');
+    sheet.innerHTML = `
+      <div class="sheet-head">
+        <div>
+          <h3>${s.title}</h3>
+          <div class="stain-meta" style="margin-top:4px">${s.cat} · ${s.surface}</div>
+        </div>
+        <button type="button" class="close-btn" id="closeSheetBtn" aria-label="닫기">×</button>
+      </div>
+      <div class="det-chips">${chips}</div>
+      <div class="alert-box alert-danger">
+        <strong>먼저 주의! 절대 하지 마세요</strong>
+        ${s.never}
+      </div>
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">권장 불림·작업 타이머</div>
+          <div class="timer-num" id="timerDisplay">${mm}:00</div>
+        </div>
+        <button type="button" class="btn-secondary" id="timerToggleBtn">시작</button>
+      </div>
+      <ol class="step-list">${stepsHtml}</ol>
+      <div class="alert-box alert-warn" style="margin-bottom:10px">
+        <strong>추가 팁</strong>
+        ${s.buyTip}
+      </div>
+      ${renderCoupangBlock(s)}
+      ${renderPartnerBlock(s)}
+      <button type="button" class="share-btn sheet-share" id="shareStainBtn">
+        <span class="share-main">이 처방전 카톡/친구에게 공유</span>
+        <span class="share-sub">${esc(s.title)} 4줄 요약이 복사돼요</span>
+      </button>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="closeSheetBtn2">닫기</button>
+        <button type="button" class="btn-primary" id="markDoneBtn">청소 완료 기록</button>
+      </div>
+      ${missing.length ? `<a class="prompt-link" href="prompt:${missing.map(detName).join(', ')} 쿠팡에서 평점 좋은 가성비 제품 추천해 주세요!">부족한 세제(${missing.map(detName).join(', ')}) 추천받기</a>` : ''}
+    `;
+    document.getElementById('sheetBackdrop').classList.add('open');
+
+    sheet.querySelectorAll('[data-ph]').forEach(btn => {
+      btn.addEventListener('click', () => showToast('제휴 링크 슬롯(예시)이에요 · 실제 링크 연결 전까지는 이동할 수 없어요'));
+    });
+    sheet.querySelectorAll('[data-ph-partner]').forEach(btn => {
+      btn.addEventListener('click', () => showToast('제휴 견적 슬롯(예시)이에요 · 정식 제휴 링크 연결 후 견적을 볼 수 있어요'));
+    });
+    const shareStainBtn = document.getElementById('shareStainBtn');
+    if (shareStainBtn) {
+      shareStainBtn.addEventListener('click', () => {
+        openShareModal({
+          text: buildStainShareText(s),
+          subtitle: `${s.title} · 4줄 요약`,
+          fileName: '집안얼룩-처방전.txt'
+        });
+      });
+    }
+
+    let left = totalSec;
+    let running = false;
+    const disp = document.getElementById('timerDisplay');
+    const tBtn = document.getElementById('timerToggleBtn');
+    tBtn.addEventListener('click', () => {
+      if (running) {
+        clearInterval(timerId);
+        running = false;
+        tBtn.textContent = '계속';
+      } else {
+        running = true;
+        tBtn.textContent = '일시정지';
+        timerId = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            clearInterval(timerId);
+            running = false;
+            disp.textContent = '00:00';
+            tBtn.textContent = '완료!';
+            showToast('타이머 완료! 헹궈 주세요.');
+            return;
+          }
+          disp.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+        }, 1000);
+      }
+    });
+
+    const close = () => {
+      clearInterval(timerId);
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    };
+    document.getElementById('closeSheetBtn').addEventListener('click', close);
+    document.getElementById('closeSheetBtn2').addEventListener('click', close);
+
+    document.getElementById('markDoneBtn').addEventListener('click', () => {
+      const now = new Date();
+      const ts = now.getTime();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      try {
+        localStorage.setItem('log_' + ts, JSON.stringify({
+          ts,
+          date: dateStr,
+          title: s.title,
+          used: s.need.map(detName).join(' + ')
+        }));
+      } catch {}
+      showToast('청소 기록에 저장됐어요!');
+      renderLogs();
+      close();
+    });
+  }
+
+  function renderPantry() {
+    const owned = getOwned();
+    const grid = document.getElementById('pantryGrid');
+    grid.innerHTML = DETERGENTS.map(d => {
+      const on = owned[d.id];
+      return `
+        <button type="button" class="det-btn${on ? ' owned' : ''}" data-det="${d.id}">
+          <span class="det-name">${d.name}<span>${on ? '보유' : '없음'}</span></span>
+          <span class="det-tag">${d.role}</span>
+        </button>`;
+    }).join('');
+    grid.querySelectorAll('.det-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.det;
+        const next = !getOwned()[id];
+        setBool('det_' + id, next);
+        renderPantry();
+        renderOwnedDangerBanner();
+        renderStains();
+        renderMissingHelper();
+        showToast(detName(id) + (next ? ' 보유로 체크!' : ' 없음으로 변경'));
+      });
+    });
+  }
+
+  function renderMissingHelper() {
+    const owned = getOwned();
+    const missing = DETERGENTS.filter(d => !owned[d.id]);
+    const el = document.getElementById('missingHelper');
+    const badge = document.getElementById('missingSlotBadge');
+    if (!missing.length) {
+      badge.textContent = '빠진 세제 없음';
+      badge.className = 'slot-badge slot-badge-ok';
+      el.innerHTML = `<div class="missing-empty">세제 창고가 완벽해요! 체크 안 된 세제가 없어요.</div>`;
+      return;
+    }
+    const anyReal = missing.some(d => !isPlaceholderLink(COUPANG_LINKS[d.id]));
+    badge.textContent = anyReal ? '쿠팡 파트너스 제휴' : '제휴 링크 슬롯(예시)';
+    badge.className = 'slot-badge';
+    const rows = missing.map(d => {
+      const p = PRODUCTS[d.id] || { name: d.name, desc: d.role };
+      const link = COUPANG_LINKS[d.id];
+      const ph = isPlaceholderLink(link);
+      const right = ph
+        ? `<button type="button" class="btn-secondary mini-cta" data-ph="1">링크 준비 중</button>`
+        : `<a class="btn-secondary mini-cta" href="${esc(link)}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>`;
+      return `
+        <div class="missing-item">
+          <div class="missing-info">
+            <span class="prod-name">${esc(p.name)}</span>
+            <span class="prod-desc">${esc(p.desc)}</span>
+          </div>
+          ${right}
+        </div>`;
+    }).join('');
+    el.innerHTML = `
+      <p class="helper-note">체크 안 된 세제 ${missing.length}종만 모았어요. 한 번에 담는 대신 쿠팡 링크로 바로 찾아볼게요.</p>
+      <div class="prod-list">${rows}</div>
+      <button type="button" class="btn-secondary copy-missing-btn" id="copyMissingBtn">없는 세제 목록 공유·복사</button>
+      <p class="disclosure">이 포스팅/앱은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    `;
+    el.querySelectorAll('[data-ph]').forEach(btn => {
+      btn.addEventListener('click', () => showToast('제휴 링크 슬롯(예시)이에요 · 실제 링크 연결 전까지는 이동할 수 없어요'));
+    });
+    document.getElementById('copyMissingBtn').addEventListener('click', () => {
+      const text = '🛒 없는 세제 ' + missing.length + '종\n' + missing.map(d => '· ' + detName(d.id)).join('\n');
+      openShareModal({
+        title: '없는 세제 목록 공유·복사',
+        subtitle: '체크 안 된 세제만 모은 목록이에요',
+        text,
+        fileName: '없는-세제-목록.txt'
+      });
+    });
+  }
+
+  function renderComboSelects() {
+    const selA = document.getElementById('comboA');
+    const selB = document.getElementById('comboB');
+    const opts = DETERGENTS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    selA.value = 'bleach';
+    selB.value = 'citric';
+    const update = () => {
+      const res = checkCombo(selA.value, selB.value);
+      const cls = res.level === 'danger' ? 'alert-danger' : (res.level === 'warn' ? 'alert-warn' : 'alert-ok');
+      document.getElementById('comboResult').innerHTML = `<div class="alert-box ${cls}" style="margin-bottom:0"><strong>${res.title}</strong>${res.body}</div>`;
+    };
+    selA.addEventListener('change', update);
+    selB.addEventListener('change', update);
+    update();
+  }
+
+  function renderLogs() {
+    const logs = getLogs();
+    document.getElementById('logCount').textContent = logs.length + '건';
+    const el = document.getElementById('logList');
+    if (!logs.length) {
+      el.innerHTML = `<div class="empty-state">아직 완료 기록이 없어요.<br>얼룩 처방전에서 '청소 완료 기록'을 눌러 보세요!</div>`;
+      return;
+    }
+    el.innerHTML = logs.map(l => `
+      <div class="log-item">
+        <div>
+          <div style="font-weight:700">${esc(l.title)}</div>
+          <div class="log-date">${esc(l.used)} · ${esc(l.date)}</div>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:44px;padding:0 12px;font-size:12.5px" data-del="${esc(l.key)}">삭제</button>
+      </div>`).join('');
+    el.querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        try { localStorage.removeItem(btn.dataset.del); } catch {}
+        renderLogs();
+        showToast('기록을 지웠어요');
+      });
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    });
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => {
+    currentQuery = e.target.value;
+    renderStains();
+  });
+
+  // Photo preview
+  const photoInput = document.getElementById('photoInput');
+  const photoWrap = document.getElementById('photoPreviewWrap');
+  const photoImg = document.getElementById('photoPreview');
+  photoInput.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      photoImg.src = ev.target.result;
+      photoWrap.classList.add('show');
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+    photoWrap.classList.remove('show');
+    photoInput.value = '';
+    photoImg.src = '';
+  });
+
+  // Backdrop click close
+  document.getElementById('sheetBackdrop').addEventListener('click', e => {
+    if (e.target.id === 'sheetBackdrop') {
+      clearInterval(timerId);
+      e.target.classList.remove('open');
+    }
+  });
+
+  // 공유 버튼 · 공유 모달 배경 클릭 닫기
+  document.getElementById('shareAppBtn').addEventListener('click', () => {
+    openShareModal({ text: APP_SHARE_TEXT });
+  });
+  document.getElementById('shareBackdrop').addEventListener('click', e => {
+    if (e.target.id === 'shareBackdrop') e.target.classList.remove('open');
+  });
+
+  // Initial render (NO writes to localStorage on load!)
+  renderOwnedDangerBanner();
+  renderCatChips();
+  renderStains();
+  renderPantry();
+  renderMissingHelper();
+  renderComboSelects();
+  renderLogs();
+})();
+</script>
+</body>
+</html>
